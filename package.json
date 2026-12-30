@@ -1,0 +1,49 @@
+{
+    "name": "ani-info",
+    "type": "module",
+    "version": "0.1.0",
+    "private": true,
+    "license": "MIT",
+    "engines": {
+        "node": "^24.22.1 || >=26.12.1"
+    },
+    "scripts": {
+        "dev": "seedcord dev",
+        "build": "seedcord build",
+        "deploy": "seedcord build && cf deploy --prebuilt",
+        "codegen": "seedcord codegen",
+        "make": "seedcord make",
+        "ask": "seedcord ask",
+        "types": "cf workers types",
+        "commands": "seedcord commands",
+        "commands:deploy": "seedcord commands deploy",
+        "emojis": "seedcord emojis",
+        "tc": "tsc --noEmit",
+        "lint": "eslint \"src/**/*.ts\" --cache",
+        "lint:fix": "eslint \"src/**/*.ts\" --fix --cache",
+        "fmt": "prettier --write \"src/**/*.{ts,json,md}\" --cache",
+        "fmt:check": "prettier --check \"src/**/*.{ts,json,md}\" --cache",
+        "test": "node --test",
+        "check": "pnpm run tc && pnpm run lint && pnpm run fmt:check && pnpm run test",
+        "postinstall": "cf workers types"
+    },
+    "devDependencies": {
+        "@cloudflare/vite-plugin": "^2.2.3",
+        "@seedcord/eslint-config": "3.1.1-rc.0",
+        "@seedcord/tsconfig": "^3.0.2",
+        "@types/node": "^26.6.12",
+        "cf": "^1.4.0",
+        "eslint": "^10.17.0",
+        "jiti": "^2.7.0",
+        "prettier": "^3.10.3",
+        "seedcord": "1.0.0-rc.1",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.6"
+    },
+    "dependencies": {
+        "@discordjs/builders": "^1.16.0",
+        "@seedcord/http": "1.0.0-rc.1",
+        "discord-api-types": "^0.38.65",
+        "envapt": "^9.2.0"
+    }
+}
